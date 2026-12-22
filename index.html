@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Santa Mystery</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #10251d;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.card {
+  max-width: 400px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background: #1d3b2e;
+  border: 1px solid #c6a65b;
+  border-radius: 20px;
+  padding: 28px 20px;
+}
+h1 { color: #e6c878; }
+input, button {
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+  margin: 8px 0;
+  font-size: 16px;
+}
+input { width: 85%; }
+button {
+  background: #d7b65e;
+  color: #17251c;
+  font-weight: bold;
+  cursor: pointer;
+}
+.clue {
+  background: #294b3a;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+#result { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎅 Secret Santa</h1>
+  <p>A little gift. A little mystery.</p>
+  <p>Enter your secret access code to unlock the clues!</p>
+
+  <input id="code" placeholder="Enter access code">
+  <br>
+  <button onclick="unlock()">Unlock Mystery 🔓</button>
+
+  <p id="error"></p>
+
+  <div id="result">
+    <h2>🤖 Identity Investigation</h2>
+    <div class="clue">Clue 1: Still a relatively new face in this workplace.</div>
+    <div class="clue">Clue 2: My journey involves logic, learning and intelligence.</div>
+    <div class="clue">Clue 3: I enjoy solving problems and building things.</div>
+    <h3>Can you predict your Santa? 🎄</h3>
+    <p>Don't overfit your prediction! 😉</p>
+    <p>Until then, keep growing! 🌱</p>
+  </div>
+</div>
+
+<script>
+function unlock() {
+  const code = document.getElementById("code").value.trim();
+  if (code.toUpperCase() === "GROW26") {
+    document.getElementById("result").style.display = "block";
+    document.getElementById("error").textContent = "";
+  } else {
+    document.getElementById("error").textContent =
+      "Wrong code! Try again 🎅";
+  }
+}
+</script>
+</body>
+</html>
